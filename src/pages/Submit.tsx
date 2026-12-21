@@ -30,12 +30,13 @@ const GENRES: {
     sampleId: "w3",
   },
   {
-    title: "Cover Art",
-    body: "This is a subcategory of visual art, but art work aligning with our theme of Seasons can be entered in the cover art competition with the chance for your work to become Threshold's cover.",
-  },
-  {
     title: "Music",
     body: "Feel free to send in a music score and accompanying recording that you created! We especially encourage you to submit in this category if you're a musician!",
+    sampleId: "w22",
+  },
+  {
+    title: "Cover Art",
+    body: "This is a subcategory of visual art, but art work aligning with our theme of Seasons can be entered in the cover art competition with the chance for your work to become Threshold's cover.",
   },
   {
     title: "Other creative medium",
@@ -73,7 +74,7 @@ export default function Submit() {
       <section className="callout callout--center">
         <div>
           <span className="kicker">Deadline</span>
-          <h2>All pieces are due November 30th!!</h2>
+          <h2>All pieces are due January 8th!!</h2>
           <p>Don't be late, you'll make us sad.</p>
         </div>
       </section>

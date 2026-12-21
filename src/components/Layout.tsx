@@ -55,7 +55,7 @@ export default function Layout() {
         <div className="container">
           <div className="topbar">
             <span className="topbar__date">{todayLine()}</span>
-            <span className="topbar__vol">Vol.&nbsp;XXXIX</span>
+            <span className="topbar__vol">Vol.&nbsp;XL</span>
             <span className="topbar__est">Est.&nbsp;1986</span>
             <span className="topbar__genres">
               Poetry &middot; Prose &middot; Art &middot; Music
