@@ -86,11 +86,6 @@ export default function EDesign() {
           <VideoCard key={tutorial.title} tutorial={tutorial} />
         ))}
       </section>
-
-      <blockquote className="pullquote">
-        “I hate Congress—I hate the army—I hate the world—I hate myself. The whole is a mass of fools and knaves; I could almost except you and Meade.”
-        <cite>— Alexander Hamilton</cite>
-      </blockquote>
     </div>
   );
 }
