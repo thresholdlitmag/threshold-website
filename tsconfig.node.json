@@ -8,10 +8,16 @@
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "moduleDetection": "force",
-    "types": ["node"],
+    "types": ["node", "vite/client"],
     "noEmit": true,
     "strict": true,
     "composite": true
   },
-  "include": ["vite.config.ts"]
+  "include": [
+    "vite.config.ts",
+    "seo-plugin.ts",
+    "src/data/seo.ts",
+    "src/data/site.ts",
+    "src/data/works.ts"
+  ]
 }
