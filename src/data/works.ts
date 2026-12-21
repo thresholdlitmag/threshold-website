@@ -48,6 +48,10 @@
  *                 shadwell: { year: 2026, category: "prose", place: 1 },
  *               category is "prose" or "poetry" (add more in
  *               SHADWELL_CATEGORIES below); place is 1, 2, or 3.
+ *   landscape — art/music only; set `landscape: true` when the image is
+ *               wider than it is tall. Only landscape images (and
+ *               writing) appear in Recent Highlights on the Home page,
+ *               so the row of three lines up neatly.
  *   imageUrl  — art only. Either:
  *                 • a file committed to this repo's public/art/ folder,
  *                   referenced as "/art/filename.jpg"  (recommended), or
@@ -88,6 +92,7 @@ export interface Work {
   imageUrl?: string;
   featured?: boolean;
   highlight?: boolean;
+  landscape?: boolean;
   shadwell?: ShadwellPlacing;
 }
 
@@ -217,6 +222,7 @@ export const WORKS: Work[] = [
     volume: "Volume XXXIX — Spring 2026",
     highlight: true,
     imageUrl: "/art/lovingfeathers.jpg",
+    landscape: true,
   },
   {
     id: "w4",
@@ -761,7 +767,13 @@ export const WORKS: Work[] = [
     author: "Kutay Baygin",
     volume: "Volume XXXIX — Spring 2026",
     imageUrl: "/art/lifeinablur.jpg",
+    landscape: true,
   },
+  /*
+    Hidden for now. To bring it back, delete this comment's opening and
+    closing lines. Note the image file is public/art/sidewalkstories.JPG
+    (capital letters), so the imageUrl below must match that spelling, or
+    the file must be renamed to .jpg — otherwise it won't load online.
   {
     id: "w14",
     title: "Sidewalk Stories",
@@ -770,7 +782,9 @@ export const WORKS: Work[] = [
     author: "Kina Xu",
     volume: "Volume XXXIX — Spring 2026",
     imageUrl: "/art/sidewalkstories.jpg",
+    landscape: true,
   },
+  */
   {
     id: "w15",
     title: "Playing God",
@@ -797,6 +811,7 @@ export const WORKS: Work[] = [
     author: "Moubon Ray Kurukumbi",
     volume: "Volume XXXIX — Spring 2026",
     imageUrl: "/art/burned.jpg",
+    landscape: true,
     highlight: true,
   },
   {
@@ -842,6 +857,7 @@ export const WORKS: Work[] = [
     author: "Raashi Shah",
     volume: "Volume XXXIX — Spring 2026",
     imageUrl: "/music/persephonesreturn.jpg",
+    landscape: true,
   },
   {
     id: "w23",
@@ -1391,6 +1407,16 @@ export function placeLabel(place: ShadwellPlacing["place"]): string {
   return `${["1st", "2nd", "3rd"][place - 1]} Place`;
 }
 
+/**
+ * Whether a work sits well in the Home page's Recent Highlights row:
+ * writing with an excerpt to show, or an image wider than it is tall.
+ * A tall painting beside two short excerpts towers over them.
+ */
+export function fitsHighlights(work: Work): boolean {
+  if (isVisual(work)) return Boolean(work.imageUrl && work.landscape);
+  return Boolean(work.excerpt?.trim());
+}
+
 /** Fisher–Yates shuffle into a new array; the original is untouched. */
 export function shuffle<T>(items: readonly T[]): T[] {
   const result = [...items];
@@ -1436,7 +1462,7 @@ export function homeSelection(): HomeSelection {
     hero,
     artwork,
     welcomeArt,
-    highlights: remaining.slice(0, 3),
+    highlights: remaining.filter(fitsHighlights).slice(0, 3),
     inThisVolume: remaining
       .filter((work) => work.volume === LATEST_VOLUME)
       .slice(0, 4),
