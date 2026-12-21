@@ -110,7 +110,7 @@ export const WORKS: Work[] = [
     excerpt:
       "The great goddess Durga, embodiment of power / An array of 16 arms, like petals of a flower / Each holding a weapon, of each there are only one / Grinning cheekily after a battle easilly won",
     fullText: 
-      `[left]
+      `[center]
       The great goddess Durga, embodiment of power
       An array of 16 arms, like petals of a flower
       Each holding a weapon, of each there are only one
@@ -140,7 +140,7 @@ export const WORKS: Work[] = [
       That must have hatched from the most rotten egg
       You will get no mercy, not from her nor we
       For all of the lives you slaughtered like innocent sheep
-      [/left]`,
+      [/center]`,
   },
   {
     id: "w2",
@@ -357,8 +357,8 @@ export const WORKS: Work[] = [
     fullText: 
       `[left]
       When we first arrived in America, it was all over the news. “From Virginia Suburb, a Dissident 
-      Chinese Writer Continues His Mission,” reported The New York Times, along with a picture of my 
-      parents holding a three-year-old me. From Time Magazine: “Facing Censorship and Abuse, a Chinese 
+      Chinese Writer Continues His Mission,” reported The [i]New York Times[/i], along with a picture of my 
+      parents holding a three-year-old me. From [i]Time Magazine[/i]: “Facing Censorship and Abuse, a Chinese 
       Writer Chooses Exile.” You get the gist. My father was praised in pretty much all the big-name 
       Western newspapers as one of China’s most prominent dissident essayists and critics. The adults in my 
       life, from my friend’s parents to my teachers to the people in church, all knew our story and therefore 
@@ -394,14 +394,14 @@ export const WORKS: Work[] = [
       with them through familial issues and alienation in school. However, this did not mend my estranged relationship 
       with my father—it only distracted me from it. 
       
-      For my twelfth birthday, my father gave me a book. This was Stephen King’s Rita Hayworth and Shawshank Redemption. 
+      For my twelfth birthday, my father gave me a book. This was Stephen King’s [i]Rita Hayworth[/i] and [i]Shawshank Redemption[/i]. 
       I accepted it begrudgingly—birthdays were one of the few occasions on which we conversed. He told me, “Read this 
       book. It will help you understand my story.” As a recalcitrant prepubescent, my disconnect with him was greater 
       than ever. It was almost as if we were co-tenants rather than family. Although I was initially reluctant to read 
       the book (I willfully refused to have anything to do with him at the time), my curiosity got the better of me and 
       I found myself opening the front cover before I knew it. 
       
-      Rita Hayworth and Shawshank Redemption, or The Shawshank Redemption for short, is about a man named Andy Dufresne 
+      [i]Rita Hayworth and Shawshank Redemption[/i], or [i]The Shawshank Redemption[/i] for short, is about a man named Andy Dufresne 
       who has been wrongly incarcerated for murder and is sentenced to life imprisonment in a prison called the Shawshank 
       State Penitentiary (Shawshank for short). Despite the injustices of the system, however, Andy did not despair: 
       “His eyes never got that dull look. He never developed the walk that men get when the day is over and they are going 
