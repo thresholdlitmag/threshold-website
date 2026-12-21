@@ -17,7 +17,7 @@ const GENRES: {
   {
     title: "Poetry",
     body: "All types of poetry are welcome. This includes free verse, odes, scientific poetry. We've had quite a few workshops on poetry, and any piece you wrote there could be submitted!",
-    sampleId: "w11",
+    sampleId: "w4",
   },
   {
     title: "Prose",
