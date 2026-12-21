@@ -7,6 +7,7 @@ import ScrollProgress from "./ScrollProgress";
 import ScrollReveal from "./ScrollReveal";
 import ScrollToTop from "./ScrollToTop";
 import { NAV_ITEMS } from "../data/nav";
+import { SCHOOL, pageMeta } from "../data/seo";
 import useStuck from "../hooks/useStuck";
 
 /** The wordmark, one letter per element, for the entrance animation. */
@@ -30,6 +31,14 @@ export default function Layout() {
   // behind it while it's open.
   useEffect(() => {
     setMenuOpen(false);
+  }, [location.pathname]);
+
+  // The tab title follows you between pages. Each page's HTML already
+  // starts with the right title (see seo-plugin.ts); this keeps it right
+  // after moving around inside the site without a reload.
+  useEffect(() => {
+    document.title =
+      pageMeta(location.pathname)?.title ?? "Page Not Found | Threshold";
   }, [location.pathname]);
 
   useEffect(() => {
@@ -241,7 +250,11 @@ export default function Layout() {
           <div className="footer__bottom">
             <span>
               &copy; {new Date().getFullYear()} Threshold Literary &amp; Arts
-              Magazine
+              Magazine &middot; The literary magazine of{" "}
+              <a href={SCHOOL.url} target="_blank" rel="noreferrer">
+                Thomas Jefferson High School for Science and Technology
+              </a>{" "}
+              (TJHSST)
             </span>
             <span>
               All work published here remains the property of its author or

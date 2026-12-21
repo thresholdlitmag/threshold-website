@@ -72,7 +72,7 @@ export default function Home() {
           </h2>
           <div className="prose">
             <p>
-              <i>Threshold</i> is Thomas Jefferson High School's literary and arts magazine.
+              <i>Threshold</i> is the literary and arts magazine of Thomas Jefferson High School for Science and Technology (TJHSST).
               This year our theme is Seasons! Some words to implore creativity if you're stuck are cyclic, renewal, zenith, departure, and frosty; 
               however, this theme is not meant to be restrictive and pieces submitted to the general magazine do not have to comform to it. Our theme 
               informs how we structure the magazine. 
