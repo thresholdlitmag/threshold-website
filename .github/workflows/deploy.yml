@@ -28,9 +28,13 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # The site is served from the root of its custom domain (set in the
+      # repo's Settings → Pages), so links and images start at "/". If the
+      # custom domain is ever removed, change this back to
+      # /threshold-website/ to match the github.io address.
       - run: npm run build
         env:
-          VITE_BASE: /threshold-website/
+          VITE_BASE: /
       # SPA fallback so deep links like /about survive a page refresh.
       - run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5
