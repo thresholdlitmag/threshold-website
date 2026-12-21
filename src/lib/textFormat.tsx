@@ -14,6 +14,13 @@ import { ReactNode } from "react";
  *   [i]…[/i]   italic
  *   [b]…[/b]   bold          (these nest: [b]bold [i]and italic[/i][/b])
  *
+ *   [br]       new line inside a prose paragraph, without an indent
+ *
+ *   [h]…[/h]   a heading: bigger, bold text on a line of its own. It
+ *              always stands as its own block, so it needs no blank
+ *              lines around it, and it can be aligned like any line:
+ *              [center][h]Part One[/h][/center]
+ *
  *   [center]…[/center]       alignment. Either wrap a single line:
  *   [right]…[/right]
  *   [left]…[/left]               [center]a centred line[/center]
@@ -28,7 +35,9 @@ import { ReactNode } from "react";
  *                                [/right]
  *
  * Leading spaces are preserved, so a poem can be indented by typing
- * spaces at the start of a line the way it would be on paper.
+ * spaces at the start of a line the way it would be on paper. The indent
+ * shared by every line after the first (the code's indent in works.ts)
+ * is ignored, so only spaces beyond it count.
  *
  * Anything that isn't a recognised tag is left exactly as written, and
  * so is a tag that is never closed — a typo shows up on the page as the
@@ -47,6 +56,8 @@ export interface FormattedBlock {
   lines: FormattedLine[];
   /** Alignment of the block as a whole, used for prose paragraphs. */
   align: Align;
+  /** Set by `[h]…[/h]`: the block is a single heading line. */
+  heading?: boolean;
 }
 
 /* An alignment tag alone on its line opens or closes a run. */
@@ -54,6 +65,8 @@ const OPEN_ONLY = /^\[(left|center|right)\]$/;
 const CLOSE_ONLY = /^\[\/(left|center|right)\]$/;
 /* An alignment tag wrapping an entire line aligns just that line. */
 const WHOLE_LINE = /^\[(left|center|right)\]([\s\S]*)\[\/(left|center|right)\]$/;
+/* A heading tag wrapping an entire line (after any alignment tag). */
+const HEADING = /^\[h\]([\s\S]*)\[\/h\]$/;
 
 /* Inline emphasis. Both spellings of each so `[em]` and `[strong]` work
    for anyone who reaches for the HTML name. */
@@ -62,8 +75,16 @@ const INLINE: Record<string, "em" | "strong"> = {
   em: "em",
   b: "strong",
   strong: "strong",
+  // Headings are their own blocks on a work's page (see parseFormatted);
+  // anywhere else, such as a card excerpt, they read as bold.
+  h: "strong",
 };
-const INLINE_OPEN = /\[(i|b|em|strong)\]/;
+const INLINE_OPEN = /\[(i|b|em|strong|h)\]/;
+
+/* A line break inside a paragraph. Prose rejoins a paragraph's lines
+   into one flowing block, so this is how to start a new line there —
+   flush left, since the first-line indent applies only once. */
+const BREAK = "[br]";
 
 /**
  * Index of the `[/tag]` matching an already-consumed `[tag]`, or -1.
@@ -98,14 +119,22 @@ export function renderInline(text: string): ReactNode {
   let rest = text;
   let key = 0;
 
+  // Plain text, with each `[br]` turned into a line break.
+  function pushText(segment: string) {
+    segment.split(BREAK).forEach((piece, i) => {
+      if (i > 0) out.push(<br key={key++} />);
+      if (piece) out.push(piece);
+    });
+  }
+
   while (rest.length > 0) {
     const open = INLINE_OPEN.exec(rest);
     if (!open) {
-      out.push(rest);
+      pushText(rest);
       break;
     }
 
-    if (open.index > 0) out.push(rest.slice(0, open.index));
+    if (open.index > 0) pushText(rest.slice(0, open.index));
 
     const tag = open[1];
     const after = rest.slice(open.index + open[0].length);
@@ -131,6 +160,28 @@ export function renderInline(text: string): ReactNode {
 }
 
 /**
+ * Removes the indentation that comes from the code, not the poem.
+ *
+ * In works.ts a piece is written inside a template literal, and every
+ * line after the first is usually indented to line up with the code
+ * around it. That shared indent is stripped from lines 2 onward, so
+ * only spaces beyond it — the poet's own indents — reach the page.
+ * The first line sits right after the backtick and is left alone.
+ */
+function dedent(text: string): string[] {
+  const lines = text.split("\n");
+  const rest = lines.slice(1).filter((line) => line.trim() !== "");
+  if (rest.length === 0) return lines;
+
+  const common = Math.min(
+    ...rest.map((line) => /^[ \t]*/.exec(line)![0].length),
+  );
+  if (common === 0) return lines;
+
+  return lines.map((line, i) => (i === 0 ? line : line.slice(common)));
+}
+
+/**
  * Splits a piece into blocks (stanzas or paragraphs) and resolves each
  * line's alignment. Inline tags are left in the text for `renderInline`.
  */
@@ -145,7 +196,10 @@ export function parseFormatted(text: string): FormattedBlock[] {
     lines = [];
   }
 
-  for (const raw of text.split("\n")) {
+  const source = dedent(text);
+
+  for (let n = 0; n < source.length; n++) {
+    const raw = source[n];
     // Trailing whitespace is invisible noise; leading whitespace is the
     // poet's indent, so only one end gets trimmed.
     const line = raw.replace(/\s+$/, "");
@@ -157,8 +211,10 @@ export function parseFormatted(text: string): FormattedBlock[] {
       continue;
     }
 
+    // An opener only counts if its closer comes later. Otherwise it's
+    // ordinary text that happens to look like a tag, and is printed.
     const open = OPEN_ONLY.exec(trimmed);
-    if (open) {
+    if (open && source.slice(n + 1).some((l) => l.trim() === `[/${open[1]}]`)) {
       runs.push(open[1] as Align);
       continue;
     }
@@ -174,11 +230,24 @@ export function parseFormatted(text: string): FormattedBlock[] {
     const runAlign = runs.length > 0 ? runs[runs.length - 1] : "left";
     const whole = WHOLE_LINE.exec(trimmed);
 
-    if (whole && whole[1] === whole[3]) {
-      lines.push({ text: whole[2], align: whole[1] as Align });
-    } else {
-      lines.push({ text: line, align: runAlign });
+    const resolved: FormattedLine =
+      whole && whole[1] === whole[3]
+        ? { text: whole[2], align: whole[1] as Align }
+        : { text: line, align: runAlign };
+
+    // A heading breaks out of the stanza or paragraph around it.
+    const heading = HEADING.exec(resolved.text.trim());
+    if (heading) {
+      flush();
+      blocks.push({
+        lines: [{ text: heading[1], align: resolved.align }],
+        align: resolved.align,
+        heading: true,
+      });
+      continue;
     }
+
+    lines.push(resolved);
   }
 
   flush();

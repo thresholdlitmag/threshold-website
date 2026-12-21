@@ -46,68 +46,74 @@ export default function Events() {
           <p className="byline" style={{ marginBottom: "0.8rem" }}>
             Latest from Facebook
           </p>
-          {/*
-            The width/height in this URL are what Facebook actually renders
-            at — the plain iframe embed ignores the container, so asking for
-            500 wide meant the right edge was cut off on a phone. 320 fits
-            the narrowest screen we care about, and the shorter height stops
-            the timeline from swallowing the whole page.
-          */}
-          <div className="embed-frame embed-frame--social embed-frame--facebook">
-            <iframe
-              src={`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(
-                FACEBOOK_URL,
-              )}&tabs=timeline&width=320&height=440&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`}
-              title="Threshold on Facebook"
-              scrolling="no"
-              allow="encrypted-media"
-            />
+          {/* Embed and button share a column the embed's width, so the
+              button sits right under the embed's edge, not the label's. */}
+          <div className="social-embed social-embed--facebook">
+            {/*
+              The width/height in this URL are what Facebook actually renders
+              at — the plain iframe embed ignores the container, so asking for
+              500 wide meant the right edge was cut off on a phone. 320 fits
+              the narrowest screen we care about. The height matches the
+              Instagram embed beside it (see .embed-frame--social).
+            */}
+            <div className="embed-frame embed-frame--social embed-frame--facebook">
+              <iframe
+                src={`https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(
+                  FACEBOOK_URL,
+                )}&tabs=timeline&width=320&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`}
+                title="Threshold on Facebook"
+                scrolling="no"
+                allow="encrypted-media"
+              />
+            </div>
+            <p style={{ marginTop: "1rem" }}>
+              <a
+                className="btn btn--ghost"
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit Our Facebook
+              </a>
+            </p>
           </div>
-          <p style={{ marginTop: "1rem" }}>
-            <a
-              className="btn btn--ghost"
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Visit Our Facebook
-            </a>
-          </p>
         </div>
         <div>
           <p className="byline" style={{ marginBottom: "0.8rem" }}>
             Latest from Instagram
           </p>
-          {INSTAGRAM_POSTS.length > 0 ? (
-            INSTAGRAM_POSTS.map((post) => (
-              <div className="embed-frame embed-frame--social embed-frame--instagram" key={post}>
-                <iframe
-                  src={instagramEmbedSrc(post)}
-                  title="Threshold on Instagram"
-                  scrolling="no"
-                  allow="encrypted-media"
-                />
+          <div className="social-embed social-embed--instagram">
+            {INSTAGRAM_POSTS.length > 0 ? (
+              INSTAGRAM_POSTS.map((post) => (
+                <div className="embed-frame embed-frame--social embed-frame--instagram" key={post}>
+                  <iframe
+                    src={instagramEmbedSrc(post)}
+                    title="Threshold on Instagram"
+                    scrolling="no"
+                    allow="encrypted-media"
+                  />
+                </div>
+              ))
+            ) : (
+              <div className="sidebar__box">
+                <h3>@threshlitmag</h3>
+                <p>
+                  Follow us on Instagram for announcements, featured work, and
+                  behind-the-scenes looks at the making of the magazine.
+                </p>
               </div>
-            ))
-          ) : (
-            <div className="sidebar__box">
-              <h3>@threshlitmag</h3>
-              <p>
-                Follow us on Instagram for announcements, featured work, and
-                behind-the-scenes looks at the making of the magazine.
-              </p>
-            </div>
-          )}
-          <p style={{ marginTop: "1rem" }}>
-            <a
-              className="btn btn--ghost"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Visit Our Instagram
-            </a>
-          </p>
+            )}
+            <p style={{ marginTop: "1rem" }}>
+              <a
+                className="btn btn--ghost"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit Our Instagram
+              </a>
+            </p>
+          </div>
         </div>
       </section>
     </div>

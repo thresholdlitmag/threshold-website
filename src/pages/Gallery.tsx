@@ -1,16 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { REVEAL_REFRESH_EVENT } from "../components/ScrollReveal";
-import WorkVisual from "../components/WorkVisual";
-import Formatted from "../lib/textFormat";
-import {
-  VOLUMES,
-  WORKS,
-  WorkType,
-  isVisual,
-  shuffle,
-  typeLabel,
-} from "../data/works";
+import WorkCard from "../components/WorkCard";
+import { VOLUMES, WORKS, WorkType, shuffle } from "../data/works";
 
 type Filter = WorkType | "all";
 
@@ -113,33 +104,7 @@ export default function Gallery() {
       */}
       <section className="gallery-grid">
         {works.map((work) => (
-          <article className="work" key={work.id}>
-            <Link to={`/gallery/${work.id}`} className="work__link">
-              {isVisual(work) ? (
-                <WorkVisual work={work} />
-              ) : (
-                <blockquote className="work__text">
-                  {work.excerpt?.split(" / ").map((line, i) => (
-                    <p key={i}>
-                      <Formatted text={line} />
-                    </p>
-                  ))}
-                </blockquote>
-              )}
-            </Link>
-            <div className="work__meta">
-              <h3>
-                <Link to={`/gallery/${work.id}`}>{work.title}</Link>
-              </h3>
-              <p className="byline" style={{ marginBottom: 0 }}>
-                {work.author}
-              </p>
-              <p className="work__tags">
-                <span className="tag">{typeLabel(work)}</span>
-                <span className="tag tag--volume">{work.volume}</span>
-              </p>
-            </div>
-          </article>
+          <WorkCard work={work} key={work.id} />
         ))}
       </section>
 

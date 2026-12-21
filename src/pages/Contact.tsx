@@ -1,18 +1,56 @@
-import { FormEvent } from "react";
-import { CONTACT_EMAIL } from "../data/site";
+import { FormEvent, useState } from "react";
+import {
+  CONTACT_EMAIL,
+  FORMSPREE_FORM_ID,
+  contactFormReady,
+} from "../data/site";
 import { showerPetals } from "../lib/petals";
 
+type Status = "idle" | "sending" | "sent" | "error" | "unconnected";
+
+/* Shown as the email subject, so the inbox says what each message is. */
+const SUBJECTS: Record<string, string> = {
+  general: "General inquiry",
+  submissions: "Submissions",
+  other: "Something else",
+};
+
 export default function Contact() {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    showerPetals();
-    // Wire this to a form backend (Formspree, Google Forms, etc.) later.
-    // The alert waits a beat so the petals are on screen behind it.
-    window.setTimeout(
-      () =>
-        alert("Thank you! (This form is a placeholder — no message was sent.)"),
-      450,
-    );
+
+    if (!contactFormReady) {
+      setStatus("unconnected");
+      return;
+    }
+
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const subject = SUBJECTS[String(data.get("subject"))] ?? "Message";
+    data.set("_subject", `Threshold website: ${subject}`);
+
+    setStatus("sending");
+    try {
+      const response = await fetch(
+        `https://formspree.io/f/${FORMSPREE_FORM_ID.trim()}`,
+        {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        },
+      );
+      if (!response.ok) throw new Error(`Formspree said ${response.status}`);
+
+      form.reset();
+      setStatus("sent");
+      showerPetals();
+    } catch {
+      // Whatever went wrong, the message didn't arrive — say so, and
+      // keep what they typed so they can try again or copy it.
+      setStatus("error");
+    }
   }
 
   return (
@@ -53,11 +91,43 @@ export default function Contact() {
               required
             />
           </label>
+          {/* Spam trap: hidden from people, filled in by bots, and any
+              message with it filled in is dropped by Formspree. */}
+          <input
+            type="text"
+            name="_gotcha"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ display: "none" }}
+          />
           <div>
-            <button className="btn" type="submit">
-              Send Message
+            <button
+              className="btn"
+              type="submit"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? "Sending…" : "Send Message"}
             </button>
           </div>
+          <p className="form__status" role="status" aria-live="polite">
+            {status === "sent" &&
+              "Thank you! Your message was sent. We'll get back to you soon."}
+            {status === "error" && (
+              <>
+                Sorry, your message didn't go through. Please try again, or
+                email us at{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </>
+            )}
+            {status === "unconnected" && (
+              <>
+                This form isn't connected yet, so no message was sent. Please
+                email us at{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+              </>
+            )}
+          </p>
         </form>
 
         <div className="sidebar__box">

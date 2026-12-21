@@ -28,3 +28,25 @@ export const submissionFormReady =
 
 /** Where submission questions should go. */
 export const CONTACT_EMAIL = "thresholdlitmag@gmail.com";
+
+/**
+ * ── PASTE THE FORMSPREE FORM ID HERE ─────────────────────────────────
+ *
+ * The Contact page form sends its messages through Formspree, which
+ * emails each one to whatever address owns the Formspree form.
+ *
+ * Sign in at formspree.io (use the magazine's email so messages land
+ * there), create a new form, and copy its endpoint. It looks like:
+ *
+ *   https://formspree.io/f/xyzabcde
+ *
+ * Paste just the last part — "xyzabcde" — between the quotes below.
+ *
+ * While this is empty, the form still shows, but sending it tells the
+ * visitor it isn't connected yet and points them to CONTACT_EMAIL, so
+ * nobody thinks a message went through when it didn't.
+ */
+export const FORMSPREE_FORM_ID = "mgayndjk";
+
+/** True once a Formspree form ID has been pasted in above. */
+export const contactFormReady = FORMSPREE_FORM_ID.trim() !== "";

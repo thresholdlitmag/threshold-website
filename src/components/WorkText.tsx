@@ -1,5 +1,9 @@
 import { WorkType } from "../data/works";
-import { parseFormatted, renderInline } from "../lib/textFormat";
+import {
+  type FormattedBlock,
+  parseFormatted,
+  renderInline,
+} from "../lib/textFormat";
 
 interface WorkTextProps {
   text: string;
@@ -27,10 +31,28 @@ export default function WorkText({
   // needs no special case.
   const blocks = parseFormatted(text).slice(0, limit);
 
+  // The drop cap belongs on the first paragraph of text, not a heading.
+  const firstText = blocks.findIndex((block) => !block.heading);
+
+  function renderHeading(block: FormattedBlock, i: number) {
+    return (
+      <h3
+        key={i}
+        className={
+          block.align === "left"
+            ? "work-heading"
+            : `work-heading text-${block.align}`
+        }
+      >
+        {renderInline(block.lines[0].text)}
+      </h3>
+    );
+  }
+
   if (type === "poetry") {
     return (
       <div className="poem">
-        {blocks.map((stanza, i) => (
+        {blocks.map((stanza, i) => stanza.heading ? renderHeading(stanza, i) : (
           <p key={i}>
             {stanza.lines.map((line, j) => (
               <span
@@ -53,8 +75,10 @@ export default function WorkText({
   return (
     <div className="prose">
       {blocks.map((paragraph, i) => {
+        if (paragraph.heading) return renderHeading(paragraph, i);
+
         const classes = [
-          i === 0 && dropcap ? "dropcap" : "",
+          i === firstText && dropcap ? "dropcap" : "",
           paragraph.align === "left" ? "" : `text-${paragraph.align}`,
         ]
           .filter(Boolean)

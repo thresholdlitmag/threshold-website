@@ -1402,6 +1402,18 @@ main:focus {
   gap: 0.45rem;
 }
 
+/* The line under the Contact form that says whether a message sent. */
+.form__status {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .form input,
 .form textarea,
 .form select {
@@ -1640,6 +1652,42 @@ main:focus {
   margin: 0.9rem 0 0.25rem;
 }
 
+/* ---------- shadwell past winners ---------- */
+
+.shadwell-year + .shadwell-year {
+  margin-top: 3rem;
+}
+
+.shadwell-year__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+.shadwell-category {
+  margin-top: 1.6rem;
+}
+
+.shadwell-category__title {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 1rem;
+}
+
+/* Cards in a row line up by their tops instead of stretching. */
+.shadwell-category .grid-3 {
+  align-items: start;
+}
+
+.shadwell-category .work {
+  margin-bottom: 0;
+}
+
 .work__tags {
   display: flex;
   flex-wrap: wrap;
@@ -1660,6 +1708,12 @@ main:focus {
 
 .tag--volume {
   background: transparent;
+}
+
+/* A Shadwell placing — the one tag on the card that should catch the eye. */
+.tag--place {
+  background: var(--navy);
+  color: var(--creme);
 }
 
 .work__link {
@@ -1744,6 +1798,21 @@ main:focus {
 
 .poem__line--right {
   text-align: right;
+}
+
+/* Set by the [h] tag — a heading inside a piece's text. Same typeface
+   as the piece, just bigger and bold. The paragraph after it isn't
+   `p + p`, so it starts flush, as text under a heading should. */
+.work-heading {
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.3;
+  text-indent: 0;
+  margin: 1.6em 0 0.6em;
+}
+
+.work-heading:first-child {
+  margin-top: 0;
 }
 
 /* The same, for prose paragraphs. */
@@ -1833,8 +1902,24 @@ main:focus {
   max-height: 720px;
 }
 
+/* One height for both social embeds, so they read as a pair and the
+   buttons under them land on the same line. */
 .embed-frame--social {
-  height: 520px;
+  height: 560px;
+}
+
+/* An embed and its button, as one column the embed's width. */
+.social-embed {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.social-embed--instagram {
+  max-width: 340px;
+}
+
+.social-embed--facebook {
+  max-width: 320px;
 }
 
 /*
@@ -1845,15 +1930,11 @@ main:focus {
 */
 .embed-frame--instagram {
   max-width: 340px;
-  height: 560px;
-  margin-inline: auto;
 }
 
 /* Matches the width Facebook renders its timeline at, so nothing clips. */
 .embed-frame--facebook {
   max-width: 320px;
-  height: 440px;
-  margin-inline: auto;
 }
 
 .embed-frame + .embed-frame {

@@ -13,10 +13,12 @@ import { useLocation } from "react-router-dom";
  */
 
 /*
-  Down to the paragraph, so the writing arrives as you reach it rather
-  than sitting there waiting. Prose and poetry are targeted by their
-  child paragraphs — not the `.prose` wrapper — so a long piece comes in
-  stanza by stanza instead of all in one block.
+  The page's furniture — titles, section heads, call-outs — settles in.
+  The works themselves don't: gallery and home cards (`.work`, `.card`),
+  a piece's image (`.figure`) and the paragraphs and stanzas of its text
+  (`.prose > p`, `.poem > p`) are simply there when you scroll to them.
+  Waiting for each one to fade up read as the site lagging behind the
+  reader, not as polish.
 */
 const TARGETS = [
   ".kicker",
@@ -25,18 +27,13 @@ const TARGETS = [
   ".hero__headline",
   ".byline",
   ".section-head",
-  ".card",
-  ".work",
   ".callout",
   ".pullquote",
   ".guideline",
   ".member",
   ".sidebar__box",
   ".embed-frame",
-  ".figure",
   ".rights-notice",
-  ".prose > p",
-  ".poem > p",
   ".form label",
 ].join(", ");
 
@@ -75,9 +72,11 @@ export default function ScrollReveal() {
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    // A byline or kicker inside a work's card belongs to the work, and
+    // works don't animate in — so it shows up along with its card.
     const elements = Array.from(
       document.querySelectorAll<HTMLElement>(TARGETS),
-    );
+    ).filter((el) => !el.closest(".work, .card"));
     if (elements.length === 0) return;
 
     elements.forEach((el) => {
