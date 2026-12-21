@@ -31,8 +31,13 @@ export default function WorkText({
   // needs no special case.
   const blocks = parseFormatted(text).slice(0, limit);
 
-  // The drop cap belongs on the first paragraph of text, not a heading.
-  const firstText = blocks.findIndex((block) => !block.heading);
+  // The drop cap belongs on the first ordinary paragraph: not a heading,
+  // and not a centred or right-set one like an opening epigraph, where a
+  // big letter floated to the left edge sits apart from the rest of its
+  // centred line.
+  const firstText = blocks.findIndex(
+    (block) => !block.heading && block.align === "left",
+  );
 
   function renderHeading(block: FormattedBlock, i: number) {
     return (

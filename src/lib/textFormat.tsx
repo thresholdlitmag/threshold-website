@@ -181,6 +181,127 @@ function dedent(text: string): string[] {
   return lines.map((line, i) => (i === 0 ? line : line.slice(common)));
 }
 
+/* An alignment tag at the start of a line of text, or a closer at its end. */
+const LEADING_ALIGN = /^(\s*)\[(left|center|right)\](.*)$/;
+const TRAILING_ALIGN = /^(.*?)\[\/(left|center|right)\]\s*$/;
+
+/**
+ * Lets an alignment run open or close on a line of text, not just on a
+ * line of its own:
+ *
+ *     [right]first line            [right]
+ *     second line          ═══►    first line
+ *     last line[/right]            second line
+ *                                  last line
+ *                                  [/right]
+ *
+ * Only splits when the other half of the pair exists, so a `[center]`
+ * that's never closed stays where it was typed, as text.
+ */
+function splitAlignTags(lines: string[]): string[] {
+  const out: string[] = [];
+
+  lines.forEach((line, n) => {
+    const trimmed = line.trim();
+    const whole = WHOLE_LINE.exec(trimmed);
+    if (
+      // Blank lines are stanza breaks and must survive as they are.
+      trimmed === "" ||
+      (whole && whole[1] === whole[3]) ||
+      OPEN_ONLY.test(trimmed) ||
+      CLOSE_ONLY.test(trimmed)
+    ) {
+      out.push(line);
+      return;
+    }
+
+    let body = line;
+    let closer: string | undefined;
+
+    const lead = LEADING_ALIGN.exec(body);
+    if (lead) {
+      const later = [lead[3], ...lines.slice(n + 1)].join("\n");
+      if (later.includes(`[/${lead[2]}]`)) {
+        out.push(`[${lead[2]}]`);
+        body = lead[1] + lead[3];
+      }
+    }
+
+    const trail = TRAILING_ALIGN.exec(body);
+    if (trail && trail[1].trim() && out.includes(`[${trail[2]}]`)) {
+      body = trail[1];
+      closer = `[/${trail[2]}]`;
+    }
+
+    if (body.trim()) out.push(body);
+    if (closer) out.push(closer);
+  });
+
+  return out;
+}
+
+const INLINE_TAG = /\[(\/?)(i|b|em|strong|h)\]/g;
+/* A line's leading alignment tag and trailing closer, kept outermost. */
+const ALIGN_SHELL =
+  /^(\s*(?:\[(?:left|center|right)\])?)([\s\S]*?)((?:\[\/(?:left|center|right)\])?\s*)$/;
+
+/**
+ * Lets `[i]`, `[b]` and the rest span several lines.
+ *
+ * `renderInline` works a line at a time, so an `[i]` opened on one line
+ * and closed three lines later would otherwise print as text. Here each
+ * line that falls inside the span is given its own opener and closer, so
+ * every line is complete on its own:
+ *
+ *     [i]one          [i]one[/i]
+ *     two      ═══►   [i]two[/i]
+ *     three[/i]       [i]three[/i]
+ *
+ * As everywhere else, an opener with no closer anywhere after it is left
+ * alone and prints as typed.
+ */
+function carryInline(lines: string[]): string[] {
+  let open: string[] = [];
+
+  return lines.map((line, n) => {
+    const trimmed = line.trim();
+    if (trimmed === "" || OPEN_ONLY.test(trimmed) || CLOSE_ONLY.test(trimmed)) {
+      return line;
+    }
+
+    const carried = open;
+    const stack = [...open];
+    const later = lines.slice(n + 1).join("\n");
+
+    INLINE_TAG.lastIndex = 0;
+    let tag: RegExpExecArray | null;
+    while ((tag = INLINE_TAG.exec(line))) {
+      const [, slash, name] = tag;
+      if (slash) {
+        const at = stack.lastIndexOf(name);
+        if (at >= 0) stack.splice(at, 1);
+      } else {
+        const rest = line.slice(tag.index + tag[0].length) + "\n" + later;
+        if (findClose(rest, name) >= 0) stack.push(name);
+      }
+    }
+    open = stack;
+
+    const prefix = carried.map((name) => `[${name}]`).join("");
+    const suffix = [...stack]
+      .reverse()
+      .map((name) => `[/${name}]`)
+      .join("");
+    if (!prefix && !suffix) return line;
+
+    // Inside any alignment tags on the line, so `[center]…[/center]`
+    // still reads as a whole-line alignment.
+    const [, head, middle, tail] = ALIGN_SHELL.exec(line)!;
+    const indent = /^\s*/.exec(middle)![0];
+    return head + indent + prefix + middle.slice(indent.length) + suffix + tail;
+  });
+}
+
 /**
  * Splits a piece into blocks (stanzas or paragraphs) and resolves each
  * line's alignment. Inline tags are left in the text for `renderInline`.
@@ -196,7 +317,7 @@ export function parseFormatted(text: string): FormattedBlock[] {
     lines = [];
   }
 
-  const source = dedent(text);
+  const source = carryInline(splitAlignTags(dedent(text)));
 
   for (let n = 0; n < source.length; n++) {
     const raw = source[n];
