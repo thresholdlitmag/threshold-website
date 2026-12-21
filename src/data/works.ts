@@ -497,52 +497,32 @@ export const WORKS: Work[] = [
     shadwell: { year: 2026, category: "poetry", place: 1 },
     excerpt: "Every evening, I hope I find a hare on my doorstep. / * / Winter had marched all over my spirit the first time I met you. My coat had lived a far more exciting life than me, with holes all over to tell it.",
     fullText: 
-      `[left]Every evening, I hope I find a hare on my doorstep.[/left] 
+      `[left]    Every evening, I hope I find a hare on my doorstep.[/left] 
      
       [center]*[/center]
       
-      [left]  Winter had marched all over my spirit the first time I met you. My coat had lived a far more 
-      exciting life than me, with holes all over to tell it. The cold breeze had condensed into my bones. I 
-      trudged to my front door with the quick of a mole burrowing back into the earth. I heard a sparkle and 
-      a chime, the pelt of rain and the buzz of bees, and there you were. My spring in that unbecoming 
-      winter.[/left] 
+      [left]    Winter had marched all over my spirit the first time I met you. My coat had lived a far more exciting life than me, with holes all over to tell it. The cold breeze had condensed into my bones. I trudged to my front door with the quick of a mole burrowing back into the earth. I heard a sparkle and a chime, the pelt of rain and the buzz of bees, and there you were. My spring in that unbecoming winter.[/left] 
       
       [center]* 
       
-      Without any question, you had made yourself at home in a house I never saw as more than a shack. At 
-      first, you held back from me, nearly inconspicuous. You slinked around silent, a midnight cat. I would 
-      feel my hairs stand up as you inched past me, sleek and still in such a manner I thought you a ghost. 
-      But one day, I came in with the cool winter crystals, and you were light. Warm, bright, and more 
-      colours than I could describe, you sat still on the couch, eating corner store candy, as if you were 
-      something mundane. And me, spellbound and stupid, I gave you no remarks and went straight to bed. 
+      Without any question, you had made yourself at home in a house I never saw as more than a shack. At first, you held back from me, nearly inconspicuous. You slinked around silent, a midnight cat. I would feel my hairs stand up as you inched past me, sleek and still in such a manner I thought you a ghost. But one day, I came in with the cool winter crystals, and you were light. Warm, bright, and more colours than I could describe, you sat still on the couch, eating corner store candy, as if you were something mundane. And me, spellbound and stupid, I gave you no remarks and went straight to bed. 
       
       * [/center]
       
-      [left]  By the next morning, you were a raven. As your wings cast a shadow on my already 
-      shameful face, I heard something in me croak out a cry alongside your caw. I knew you would be 
-      leaving me soon. [/left]
+      [left]    By the next morning, you were a raven. As your wings cast a shadow on my already shameful face, I heard something in me croak out a cry alongside your caw. I knew you would be leaving me soon. [/left]
       
       [center]*[/center] 
       
-      [left]  You had begun to dissipate with the snow. Raven. Crow. Finch. Mouse. In those last slivers 
-      of winter, I probably stepped on you once or twice. I searched for your shadows and sheddings each 
-      evening, creeping around the house, while you slumbered. Desperate for warmth, I ravaged in your 
-      remains. 
+      [left]    You had begun to dissipate with the snow. Raven. Crow. Finch. Mouse. In those last slivers of winter, I probably stepped on you once or twice. I searched for your shadows and sheddings each evening, creeping around the house, while you slumbered. Desperate for warmth, I ravaged in your remains. 
 
-        You and I, contracted within ourselves, in that already squeezingly small shack. Even now, I 
-      couldn’t begin to understand why you had come to me. [/left]
+          You and I, contracted within ourselves, in that already squeezingly small shack. Even now, I couldn’t begin to understand why you had come to me. [/left]
       
       [center]*[/center] 
       
-      [left]  When the sun struck spring, I woke up in the pale morning glow to hear a sparkle and a 
-      chime, the pelt of rain and the buzz of bees. You were an earthworm by then. But on that day, you 
-      didn’t pity me as I watched through the crack of my door. You showed me it all, as you sprung up, 
-      contorting, writhing and gushing. I didn’t think you could ever be disgusting, something heavier than 
-      dew drops, louder than falling leaves. The rings on your mucus skin turned vertical, into sharp russet 
-      fur. The roundness of your body clenched into angled and awkward limbs.
+      [left]    When the sun struck spring, I woke up in the pale morning glow to hear a sparkle and a chime, the pelt of rain and the buzz of bees. You were an earthworm by then. But on that day, you didn’t pity me as I watched through the crack of my door. You showed me it all, as you sprung up, contorting, writhing and gushing. I didn’t think you could ever be disgusting, something heavier than dew drops, louder than falling leaves. The rings on your mucus skin turned vertical, into sharp russet fur. The roundness of your body clenched into angled and awkward limbs.
       
-        Your yellow eyes burned worse than any frostbite. 
-        There’s still a rash right where you looked. [/left]
+          Your yellow eyes burned worse than any frostbite. 
+          There’s still a rash right where you looked. [/left]
       
       [center]* 
       
@@ -1183,9 +1163,9 @@ export const WORKS: Work[] = [
 
     [h]1. Faith Lost[/h]
 
-    [/left]As a Christmas present around five years ago, I was given [i]Six Easy Pieces[/i] by Richard Feynman. I had expressed a budding interest in science to my parents, and, seeking to find a book that could be enjoyed by someone my age—yet that would be stimulating— my parents selected the book which contains Feynman’s celebrated first six lectures on physics from Barnes and Noble. It still amazes me how mere ink on a page taking up such a small volume can rewrite one’s entire way of thinking. My worldview exploded, and was reborn. Up to that point, I was a sponge, soaking up the Hindu credo by which a large part of my immediate family lived, and which has been inculcated through Indian families for millenia (albeit changed to fit the present day). 
+    [left]As a Christmas present around five years ago, I was given [i]Six Easy Pieces[/i] by Richard Feynman. I had expressed a budding interest in science to my parents, and, seeking to find a book that could be enjoyed by someone my age—yet that would be stimulating— my parents selected the book which contains Feynman’s celebrated first six lectures on physics from Barnes and Noble. It still amazes me how mere ink on a page taking up such a small volume can rewrite one’s entire way of thinking. My worldview exploded, and was reborn. Up to that point, I was a sponge, soaking up the Hindu credo by which a large part of my immediate family lived, and which has been inculcated through Indian families for millenia (albeit changed to fit the present day). 
     
-    Indian thought on moral practice [i](Dharma)[/i] originated with the [i]Dharmaśāstras[/i] (Literally manuals on duty), some 100 texts—of which around 20 are extant today—which aim to elucidate exactly [i]Who[/i] should follow [i]What[/i] practices, [i]Where[/i], [i]When[i/], [i]How[i/], and most importantly, [i]Why[/i]? The central themes of these texts have been distilled through millennia to be the central dogma of most Indian households. In the eyes of Indian thought, first recorded in the [i]Dharmaśāstras[/i] but certainly propagating through into the present day, the solution to any religious quandary is rooted in its context, and any errors in such a solution are the result of a lack of scrutiny pertaining to the context of the problem. This way of thinking has permeated from the edicts of Manu into the rationalization of Hindu faith among many Indian people today. I certainly was no exception. I believed in a Higher Power with which I could negotiate in case of my erring from faithful beliefs and practices, and I was surrounded by this mode of thinking. When I turned to my older relatives, it seemed that any trial in my life—a test, a fear, any errata the average 11 year old would make; any errata of any sort could be amended by some invocation of some God to bring everything back to “normal”. However, the actual mechanism of it all perplexed me. Though I still couldn’t reconcile with the seeming discrimination with which divine blessings seemed to be partitioned out, divides which seemed to me to be drawn on national borders, I was still as god- fearing as I would be. 
+    Indian thought on moral practice [i](Dharma)[/i] originated with the [i]Dharmaśāstras[/i] (Literally manuals on duty), some 100 texts—of which around 20 are extant today—which aim to elucidate exactly [i]Who[/i] should follow [i]What[/i] practices, [i]Where[/i], [i]When[/i], [i]How[/i], and most importantly, [i]Why[/i]? The central themes of these texts have been distilled through millennia to be the central dogma of most Indian households. In the eyes of Indian thought, first recorded in the [i]Dharmaśāstras[/i] but certainly propagating through into the present day, the solution to any religious quandary is rooted in its context, and any errors in such a solution are the result of a lack of scrutiny pertaining to the context of the problem. This way of thinking has permeated from the edicts of Manu into the rationalization of Hindu faith among many Indian people today. I certainly was no exception. I believed in a Higher Power with which I could negotiate in case of my erring from faithful beliefs and practices, and I was surrounded by this mode of thinking. When I turned to my older relatives, it seemed that any trial in my life—a test, a fear, any errata the average 11 year old would make; any errata of any sort could be amended by some invocation of some God to bring everything back to “normal”. However, the actual mechanism of it all perplexed me. Though I still couldn’t reconcile with the seeming discrimination with which divine blessings seemed to be partitioned out, divides which seemed to me to be drawn on national borders, I was still as god- fearing as I would be. 
     
     [i]Six Easy Pieces[/i] changed that, and left me with a not-so-easy gap in my life to fill. One day I read Feynman's lecture on Newton’s theory of Gravitation, and reading for the first time how Newton was able to analytically discover the elusive nature of Gravity shattered the bubble that God Fearing had created around me. All of a sudden, everything seemed deterministic. All of a sudden, I learned that people were able to predict everything about the universe around me, in a way that my old views of faith could never provide. Within the span of a few years, I had effectively rejected my whole view towards my old faith, and threw it to the gutter. My questions on why the higher powers that be act in the way they do shifted into a rejection of my old faith. However, throughout this whole time, I was taking on more religious duties that were required of my age, and family background. Coming from a Brahmin family—a social community in India in which men traditionally go on to dedicate a sizeable portion of their life to either studying vedic scripture or priesthood, I approached the age of my [i]Upanayanam[/i] at around the same time as my trepidations concerning my family’s religion began. The [i]Upanayanam[/i], a religious coming-of-age ceremony for Brahmin Boys revolves around the tying of a sacred thread around the boy which they wear for the rest of their life. The boy, it is said, undergoes a spiritual rebirth, becomes twice-born ([i]Dvija[/i]). Following the ceremony the young boy sets out on a new stage of life, and—aside from the traditional practice of joining a school to study the Vedas—is expected to recite a collection of vedic verses with certain oblations daily which are collectively known as [i]Sandhyavandhanam[/i]. Receiving my [i]punal[/i] (the sacred thread) in my opinion was more of an acquiescence on my part, and done less out of my own desire to follow my journey as a Brahmin. I performed [i]Sandhyavandhanam[/i], but became increasingly perplexed with the reasoning behind it, with the seeming randomness of performing rites in certain “auspicious” directions at certain “auspicious” times, and what would actually become of it all. Would what I was doing even help me, or anyone else in the world? I didn’t even have an answer anymore. My doubt was exacerbated when I came across my grandmother’s copy of the [i]Bhagavad Gita[/i]. Of course I knew the backstory as all Indian children do, the prelude which made up many books of the largest Indian epic poem—the [i]Mahabharatha[/i]—which came before the climax, the [i]Gita[/i].
     
@@ -1237,7 +1217,7 @@ export const WORKS: Work[] = [
     
     The water looks safe because it is still. That is how it gets you. Still enough to pass for shallow. I step in barefoot and the sand bends to the shape of my feet when I press down, packed hard enough to convince me it will keep doing so. 
     
-    I’m reading [i]Homegoing[/] when Willie walks into the bar bathroom and finds Robert hunched over the sink. I don’t know yet that this is the chapter that will undo me. At first, it feels like the others.  Willie turns to leave because he is drunk. Then he says her name. The voice is his but it does not belong to him in the way it used to. It arrives wearing his mouth without carrying the person that once lived behind it. 
+    I’m reading [i]Homegoing[/i] when Willie walks into the bar bathroom and finds Robert hunched over the sink. I don’t know yet that this is the chapter that will undo me. At first, it feels like the others.  Willie turns to leave because he is drunk. Then he says her name. The voice is his but it does not belong to him in the way it used to. It arrives wearing his mouth without carrying the person that once lived behind it. 
     
     Two white men enter behind her and decide she is something to be used, that her skin color allows them to treat her as if she belongs to them. Robert—who once promised her safety—does not stop it. Instead, he steps closer. 
     
