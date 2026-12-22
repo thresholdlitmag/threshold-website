@@ -80,7 +80,7 @@ export default function Home() {
             <p>
               We meet twice a week on Wednesday 8B and Friday 8A in Mrs. Porcelli's room, Room 255. 
               During meetings, we run writing and art workshops, discuss submitted pieces, and bring the magazine to life!
-              You should come join us, we are always looking for new members!
+              Come join us, we are always looking for new members!
             </p>
           </div>
           <p style={{ marginTop: "1.6rem" }}>
