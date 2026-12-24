@@ -18,6 +18,7 @@
     "seo-plugin.ts",
     "src/data/seo.ts",
     "src/data/site.ts",
+    "src/data/team.ts",
     "src/data/works.ts"
   ]
 }

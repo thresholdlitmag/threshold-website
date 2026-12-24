@@ -29,16 +29,16 @@ import {
   SITE_URL,
   absoluteUrl,
   allPages,
+  canonicalUrl as pageUrl,
   type PageMeta,
 } from "./src/data/seo";
 
 /**
- * A page's address as GitHub Pages serves it. Each page is a folder with
- * an index.html, which GitHub serves at the address with a trailing
- * slash, so that's the address search engines are told about.
+ * JSON for a <script> tag. A "<" is escaped so text in a title or name
+ * can never close the tag early.
  */
-function pageUrl(path: string): string {
-  return SITE_URL + (path === "/" ? "/" : `${path}/`);
+function jsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 function escapeHtml(text: string): string {
@@ -79,6 +79,12 @@ function renderPage(template: string, page: PageMeta): string {
     `<meta property="og:image" content="${escapeHtml(image)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
   ];
+
+  if (page.structuredData) {
+    extra.push(
+      `<script type="application/ld+json">${jsonLd(page.structuredData)}</script>`,
+    );
+  }
 
   // Tells Google who publishes the site — the name, logo, contact
   // details and social accounts it can show beside the search result,
@@ -127,7 +133,7 @@ function renderPage(template: string, page: PageMeta): string {
       ],
     };
     extra.push(
-      `<script type="application/ld+json">${JSON.stringify(organization)}</script>`,
+      `<script type="application/ld+json">${jsonLd(organization)}</script>`,
     );
   }
 

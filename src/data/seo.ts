@@ -13,7 +13,8 @@
  * Every work in data/works.ts gets an entry automatically. To change how
  * a page is described in search results, edit its line in PAGES.
  */
-import { WORKS, isVisual, typeLabel } from "./works";
+import { TEAM } from "./team";
+import { Work, WORKS, isVisual, typeLabel } from "./works";
 
 /** The live address. Change this if the domain ever changes. */
 export const SITE_URL = "https://thresholdlitmag.org";
@@ -49,6 +50,34 @@ export interface PageMeta {
   description: string;
   /** Preview image, as a site path ("/art/x.jpg") or full URL. */
   image: string;
+  /**
+   * Facts for search engines, in schema.org terms — who made a piece,
+   * who holds which role. Written into the page as JSON-LD.
+   */
+  structuredData?: Record<string, unknown>;
+}
+
+/**
+ * A page's address as GitHub Pages serves it. Each page is a folder with
+ * an index.html, served at the address with a trailing slash, so that's
+ * the address search engines are given.
+ */
+export function canonicalUrl(path: string): string {
+  return SITE_URL + (path === "/" ? "/" : `${path}/`);
+}
+
+/** Threshold itself, as the publisher a page belongs to. */
+const PUBLISHER = {
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL + "/",
+};
+
+/** "A, B, and C". */
+function listNames(names: string[]): string {
+  return names.length < 3
+    ? names.join(" and ")
+    : `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
 }
 
 /*
@@ -83,8 +112,11 @@ const PAGES: Record<string, { title: string; description: string }> = {
   },
   "/masthead": {
     title: "Masthead | Threshold",
-    description:
-      "Meet the student editors and directors behind Threshold, the literary and arts magazine of Thomas Jefferson High School for Science and Technology.",
+    // Every director by name, so a search for one of them finds the page.
+    // Built from data/team.ts — it updates when the team does.
+    description: `Threshold's directors at TJHSST: ${listNames(
+      TEAM.map((member) => member.name),
+    )}.`,
   },
   "/e-design": {
     title: "E-Design Tutorials | Threshold",
@@ -125,11 +157,59 @@ function workMeta(id: string): PageMeta | undefined {
   // search result shows.
   const intro = `${work.title}, ${kind} by ${work.author} in Threshold.`;
 
+  const path = `/gallery/${work.id}`;
+  const image = isVisual(work) && work.imageUrl ? work.imageUrl : undefined;
+
   return {
-    path: `/gallery/${work.id}`,
+    path,
     title: `${work.title} by ${work.author} | Threshold`,
     description: clip(excerpt ? `${intro} ${excerpt}` : intro),
-    image: isVisual(work) && work.imageUrl ? work.imageUrl : DEFAULT_IMAGE,
+    image: image ?? DEFAULT_IMAGE,
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": schemaType(work),
+      name: work.title,
+      url: canonicalUrl(path),
+      genre: typeLabel(work),
+      // The author as a person, which is what lets a search for their
+      // name connect to this page.
+      author: { "@type": "Person", name: work.author },
+      isPartOf: {
+        "@type": "PublicationVolume",
+        name: work.volume,
+        isPartOf: { "@type": "Periodical", name: SITE_NAME },
+      },
+      publisher: PUBLISHER,
+      ...(image && { image: absoluteUrl(image) }),
+      ...(work.medium && { artMedium: work.medium }),
+    },
+  };
+}
+
+/** The closest schema.org type for a work. */
+function schemaType(work: Work): string {
+  if (work.type === "art") return "VisualArtwork";
+  if (work.type === "music") return "MusicComposition";
+  return "CreativeWork";
+}
+
+/** The masthead, as a list of people and their roles at Threshold. */
+function mastheadData(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL + "/",
+    member: TEAM.map((member) => ({
+      "@type": "OrganizationRole",
+      roleName: member.role,
+      member: {
+        "@type": "Person",
+        name: member.name,
+        jobTitle: `${member.role}, Threshold`,
+        image: absoluteUrl(member.image),
+      },
+    })),
   };
 }
 
@@ -138,7 +218,14 @@ export function pageMeta(pathname: string): PageMeta | undefined {
   const path = pathname.replace(/\/+$/, "") || "/";
 
   const page = PAGES[path];
-  if (page) return { path, ...page, image: DEFAULT_IMAGE };
+  if (page) {
+    return {
+      path,
+      ...page,
+      image: DEFAULT_IMAGE,
+      ...(path === "/masthead" && { structuredData: mastheadData() }),
+    };
+  }
 
   const work = /^\/gallery\/([^/]+)$/.exec(path);
   return work ? workMeta(work[1]) : undefined;
